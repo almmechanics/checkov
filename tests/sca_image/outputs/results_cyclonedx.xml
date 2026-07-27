@@ -68,10 +68,10 @@
 		</tools>
 	</metadata>
 	<components>
-		<component type="container" bom-ref="pkg:oci/bridgecrewio/example/path/to/Dockerfile@sha256:123456">
+		<component type="container" bom-ref="pkg:oci/bridgecrewio/example/path/to/dockerfile@sha256:123456">
 			<name>bridgecrewio/example//sha256:123456</name>
 			<version/>
-			<purl>pkg:oci/bridgecrewio/example/path/to/Dockerfile@sha256:123456</purl>
+			<purl>pkg:oci/bridgecrewio/example/path/to/dockerfile@sha256:123456</purl>
 		</component>
 		<component type="library" bom-ref="pkg:generic/bridgecrewio/example/path/to/Dockerfile/bzip2@1.0.8-5build1">
 			<name>bzip2</name>
@@ -119,7 +119,7 @@
 		<dependency ref="pkg:deb/bridgecrewio/example/path/to/Dockerfile/ubuntu/perl@5.34.0-3ubuntu1?distro=jammy"/>
 		<dependency ref="pkg:generic/bridgecrewio/example/path/to/Dockerfile/bzip2@1.0.8-5build1"/>
 		<dependency ref="pkg:generic/bridgecrewio/example/path/to/Dockerfile/libidn2@2.3.2-2build1"/>
-		<dependency ref="pkg:oci/bridgecrewio/example/path/to/Dockerfile@sha256:123456"/>
+		<dependency ref="pkg:oci/bridgecrewio/example/path/to/dockerfile@sha256:123456"/>
 	</dependencies>
 	<vulnerabilities>
 		<vulnerability bom-ref="785c4c75-ccc7-4969-bfd1-41434d172b7a">
@@ -134,7 +134,7 @@
 					</source>
 					<score>7.8</score>
 					<severity>medium</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H</vector>
 				</rating>
 			</ratings>
@@ -159,7 +159,7 @@
 					</source>
 					<score>9.1</score>
 					<severity>low</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H</vector>
 				</rating>
 			</ratings>

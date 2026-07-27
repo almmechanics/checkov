@@ -18,14 +18,19 @@ class TestYamlPolicies(TestYamlPoliciesBase):
     def tearDown(self) -> None:
         self.get_checks_registry().checks = []
 
-    def __init__(self, args):
+    def setUp(self) -> None:
         db_connector = set_db_connector_by_graph_framework(self.graph_framework)
         graph_manager = KubernetesGraphManager(db_connector=db_connector)
         real_graph_checks_relative_path = "checkov/kubernetes/checks/graph_checks"
         real_graph_checks_path = os.path.join(os.path.dirname(__file__), '..', '..', '..', '..',
                                               real_graph_checks_relative_path)
-        super().__init__(graph_manager, real_graph_checks_path,
-                         os.path.dirname(__file__) + "/test_checks", 'kubernetes', __file__, args)
+        self.configure(
+            graph_manager,
+            real_graph_checks_path,
+            os.path.dirname(__file__) + "/test_checks",
+            'kubernetes',
+            __file__,
+        )
 
     def test_AllowedCapabilities(self):
         self.go('AllowedCapabilities')

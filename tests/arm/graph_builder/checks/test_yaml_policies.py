@@ -18,11 +18,11 @@ from tests.common.graph.checks.test_yaml_policies_base import TestYamlPoliciesBa
     PARAMETERIZED_GRAPH_FRAMEWORKS
 )
 class TestYamlPolicies(TestYamlPoliciesBase):
-    def __init__(self, args):
+    def setUp(self) -> None:
         db_connector = set_db_connector_by_graph_framework(self.graph_framework)
 
         graph_manager = ArmGraphManager(db_connector=db_connector)
-        super().__init__(
+        self.configure(
             graph_manager=graph_manager,
             real_graph_checks_path=str(
                 Path(__file__).parent.parent.parent.parent.parent / "checkov/arm/checks/graph_checks"
@@ -30,10 +30,7 @@ class TestYamlPolicies(TestYamlPoliciesBase):
             test_checks_path="",
             check_type="bicep",
             test_file_path=__file__,
-            args=args,
         )
-
-    def setUp(self) -> None:
         warnings.filterwarnings("ignore", category=ResourceWarning)
         warnings.filterwarnings("ignore", category=DeprecationWarning)
 

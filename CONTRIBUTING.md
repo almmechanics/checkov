@@ -69,6 +69,10 @@ conda activate python310
 ```
 Then, we need pipenv installation and run the tests and coverage modules 
 ```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install ".[dev]"
+
 pip install pipenv
 pipenv install --dev
 pipenv run python -m coverage run -m pytest tests

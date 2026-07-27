@@ -6,6 +6,7 @@ from typing import List
 
 import pytest
 from pytest_mock import MockerFixture
+from termcolor import can_colorize
 
 from checkov.common.bridgecrew.check_type import CheckType
 from checkov.common.output.csv import CSVSBOM
@@ -63,9 +64,11 @@ def test_console_output(mocker, sca_image_report):
 
 def test_console_output_in_tty(mocker: MockerFixture, sca_image_report):
     # simulate a tty call by enforcing color
-    mocker.patch.dict(os.environ, {"FORCE_COLOR": "True"})
+    mocker.patch.dict(os.environ, {"FORCE_COLOR": "True", "NO_COLOR": ""})
+    can_colorize.cache_clear()
 
     console_output = sca_image_report.print_console(False, False, None, None, False)
+    can_colorize.cache_clear()
 
     # then
     assert console_output == "".join(

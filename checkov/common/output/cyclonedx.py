@@ -9,6 +9,7 @@ from importlib.metadata import version as meta_version
 from pathlib import Path
 from typing import TYPE_CHECKING, cast, Any
 
+from cyclonedx.contrib.this.builders import this_tool as cyclonedx_library_tool
 from cyclonedx.model import (
     XsUri,
     ExternalReference,
@@ -16,11 +17,11 @@ from cyclonedx.model import (
     HashAlgorithm,
     HashType,
     Property,
-    Tool,
 )
 from cyclonedx.model.bom import Bom
 from cyclonedx.model.component import Component, ComponentType
 from cyclonedx.model.license import DisjunctiveLicense
+from cyclonedx.model.tool import Tool
 from cyclonedx.model.vulnerability import (
     Vulnerability,
     VulnerabilityAdvisory,
@@ -74,7 +75,7 @@ class CycloneDX:
 
         this_tool = Tool(vendor="bridgecrew", name="checkov", version=version)
         self.update_tool_external_references(this_tool)
-        bom.metadata.tools.add(this_tool)
+        bom.metadata.tools.tools.update((cyclonedx_library_tool(), this_tool))
 
         for report in self.reports:
             if report.check_type in SCA_CHECKTYPES and self.export_iac_only:
@@ -352,7 +353,7 @@ class CycloneDX:
               </source>
               <score>7.5</score>
               <severity>unknown</severity>
-              <method>CVSSv3</method>
+              <method>CVSSv31</method>
               <vector>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</vector>
             </rating>
           </ratings>

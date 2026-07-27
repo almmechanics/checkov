@@ -19,14 +19,16 @@ file_dir = os.path.dirname(__file__)
 
 @parameterized_class(PARAMETERIZED_GRAPH_FRAMEWORKS)
 class TestYamlPolicies(TestYamlPoliciesBase):
-    def __init__(self, args):
+    def setUp(self) -> None:
         db_connector = set_db_connector_by_graph_framework(self.graph_framework)
         graph_manager = CloudformationGraphManager(db_connector=db_connector)
-        super().__init__(graph_manager,
-                         os.path.abspath(os.path.join(file_dir, "../../../../checkov/cloudformation/checks/graph_checks")),
-                         os.path.join(file_dir, "test_checks"), "cloudformation", __file__, args)
-
-    def setUp(self) -> None:
+        self.configure(
+            graph_manager,
+            os.path.abspath(os.path.join(file_dir, "../../../../checkov/cloudformation/checks/graph_checks")),
+            os.path.join(file_dir, "test_checks"),
+            "cloudformation",
+            __file__,
+        )
         warnings.filterwarnings("ignore", category=ResourceWarning)
         warnings.filterwarnings("ignore", category=DeprecationWarning)
 

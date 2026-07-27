@@ -19,10 +19,8 @@ from checkov.runner_filter import RunnerFilter
 
 
 class TestYamlPoliciesBase(TestCase):
-    def __init__(self, graph_manager: GraphManager, real_graph_checks_path: str,
-                 test_checks_path: Optional[str], check_type: str, test_file_path: str,
-                 args):
-        super().__init__(args)
+    def configure(self, graph_manager: GraphManager, real_graph_checks_path: str,
+                  test_checks_path: Optional[str], check_type: str, test_file_path: str) -> None:
         self.check_type = check_type
         self.real_graph_checks_path = real_graph_checks_path
         self.checks_dir = test_checks_path

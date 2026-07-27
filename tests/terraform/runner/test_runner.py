@@ -56,7 +56,7 @@ class TestRunnerValid(unittest.TestCase):
         self.orig_wildcard_checks = deepcopy(resource_registry.wildcard_checks)
         self.parallelization_type = parallel_runner.type
         self.db_connector = self.db_connector
-        os.environ["CHECKOV_GRAPH_FRAMEWORK"] = self.graph
+        os.environ["CHECKOV_GRAPH_FRAMEWORK"] =  self.graph
         os.environ["TF_SPLIT_GRAPH"] = self.tf_split_graph
 
     def tearDown(self):

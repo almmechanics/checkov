@@ -225,7 +225,7 @@
 					</source>
 					<score>9.8</score>
 					<severity>critical</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H</vector>
 				</rating>
 			</ratings>
@@ -250,7 +250,7 @@
 					</source>
 					<score>7.7</score>
 					<severity>high</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N</vector>
 				</rating>
 			</ratings>
@@ -275,7 +275,7 @@
 					</source>
 					<score>7.5</score>
 					<severity>high</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H</vector>
 				</rating>
 			</ratings>
@@ -300,7 +300,7 @@
 					</source>
 					<score>4.9</score>
 					<severity>medium</severity>
-					<method>CVSSv3</method>
+					<method>CVSSv31</method>
 					<vector>AV:N/AC:L/PR:H/UI:N/S:U/C:H/I:N/A:N</vector>
 				</rating>
 			</ratings>

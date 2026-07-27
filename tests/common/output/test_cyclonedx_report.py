@@ -2,7 +2,7 @@ import json
 import os
 from pathlib import Path
 
-from cyclonedx.model.component import Component, ComponentType
+from cyclonedx.model.component import ComponentType
 from cyclonedx.model.vulnerability import VulnerabilitySeverity
 from packageurl import PackageURL
 
@@ -125,14 +125,10 @@ def test_valid_cyclonedx_image_bom():
         type='oci',
         version='ubuntu:latest',
     )
-    image_component = Component(
-        name='acme/repo//ubuntu:latest',
-        purl=image_purl,
-        group=None,
-        type=ComponentType.CONTAINER,
-        version=''
-    )
-    assert cyclonedx.bom.has_component(image_component)
+    image_component = cyclonedx.bom.get_component_by_purl(image_purl)
+    assert image_component is not None
+    assert image_component.name == 'acme/repo//ubuntu:latest'
+    assert image_component.type == ComponentType.CONTAINER
 
     assert "http://cyclonedx.org/schema/bom/1.4" in output
 
